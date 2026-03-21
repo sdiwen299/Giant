@@ -1,0 +1,14 @@
+data/Defects4J/base_response/
+
+data/Defects4J/gen_tests/
+
+scripts/test/
+
+results/
+
+__pycache__/
+
+*.json
+
+*.log
+
