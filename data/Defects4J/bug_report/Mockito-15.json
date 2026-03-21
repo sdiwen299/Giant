@@ -1,0 +1,12 @@
+{
+    "bug_id": "Mockito-15",
+    "issue_id": "211",
+    "title": "ArgumentCaptor no longer working for varargs",
+    "description": "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Hi, thanks for the PR</p>\n<p dir=\"auto\">I will take a look at it soon. And probably merge it. In the mean time, git history is fine except the merge commit, can you get rid of it ?</p>\n<p dir=\"auto\">Otherwise I'll have to cherry-pick relevant commits.</p>\n</td>",
+    "comments": [
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">I will try to do rebase and then do 'force' push. Hope it will work.<br/>\nTake a look...</p>\n<p dir=\"auto\">Hm, I see merge conflicts, probably due your activity today :)</p>\n</td>",
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Commit looks good, but indeed there's some conflict to narrow down. I'll take a look later, thanks for the rebase ;)</p>\n</td>",
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">now it should work...</p>\n</td>",
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Thanks ;)</p>\n</td>"
+    ]
+}

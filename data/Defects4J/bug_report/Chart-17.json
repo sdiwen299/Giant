@@ -1,0 +1,10 @@
+{
+    "bug_id": "Chart-17",
+    "issue_id": "803",
+    "title": "cloning of TimeSeries",
+    "description": "<div class=\"markdown_content\"><p>It's just a minor bug!</p>\n<p>When I clone a TimeSeries which has no items, I get an IllegalArgumentException (\"Requires start &lt;= end\").<br/>\nBut I don't think the user should be responsible for checking whether the TimeSeries has any items or not.</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><ul>\n<li><strong>labels</strong>: --&gt; General</li>\n<li><strong>assigned_to</strong>: nobody --&gt; mungady</li>\n<li><strong>status</strong>: open --&gt; closed-fixed</li>\n</ul></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Thanks for the report. I've committed a fix to Subversion, for inclusion in the 1.0.8 release.</p></div>"
+    ]
+}

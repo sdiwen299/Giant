@@ -1,0 +1,10 @@
+{
+    "bug_id": "Gson-16",
+    "issue_id": "1128",
+    "title": "Fix StackOverflowError on resolving types with TypeVariable recursion",
+    "description": "<div class=\"comment-body markdown-body js-comment-body soft-wrap css-overflow-wrap-anywhere user-select-contain d-block\">\n<p dir=\"auto\">Sample failing code:<br/>\nprivate static class TestType {<br/>\nTestType&lt;? super X&gt; superType;<br/>\n}<br/>\n...<br/>\nnew Gson().getAdapter(TestType.class);</p>\n</div>",
+    "comments": [
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">👍</p>\n</td>",
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Thank you for a test that demonstrates the problem!</p>\n</td>"
+    ]
+}

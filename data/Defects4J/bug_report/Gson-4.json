@@ -1,0 +1,7 @@
+{
+    "bug_id": "Gson-4",
+    "issue_id": "773",
+    "title": "Update reader and writer for RFC 7159.",
+    "description": "<div class=\"comment-body markdown-body js-comment-body soft-wrap css-overflow-wrap-anywhere user-select-contain d-block\">\n<p dir=\"auto\">This allows for top-level value types without the requirement of leniency.</p>\n</div>",
+    "comments": []
+}

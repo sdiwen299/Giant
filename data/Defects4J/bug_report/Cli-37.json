@@ -1,0 +1,7 @@
+{
+    "bug_id": "Cli-37",
+    "issue_id": "CLI-265",
+    "title": "Optional argument picking up next regular option as its argument",
+    "description": null,
+    "comments": []
+}

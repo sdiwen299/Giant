@@ -1,0 +1,18 @@
+{
+    "bug_id": "Closure-60",
+    "issue_id": 504,
+    "title": "void function () {}(); wrongly identified as having no side effects",
+    "description": null,
+    "comments": [
+        "This code results in the execution of the function and should not be identified as having no side effects.",
+        "You mean (function() {})() ?\r\n\r\nWhat sort of side effect does that have?",
+        "I'm sorry, I had typed the expression into the summary like this for brevity, even if the function has a body it is still stripped, eg:\r\n\r\nvoid function () {\r\n   my_global = true;\r\n}();",
+        "try removing the void keyword it doesn't do what you think it does here.\r\n\r\nvoid function() {}  === undefined, and is in this case side-effect free.\r\n(undefined)()  will throw.",
+        "I'm sorry, but you are mistaken.\r\n\r\nThe void operator consumes a statement and returns undefined as the result.  The statement in this case is \"function () {}()\", which defines a function statement and then executes it, returning the result to void, which returns undefined.\r\n\r\n(void function () {}()) === undefined\r\n\r\nIt does not throw an error.",
+        "but if you're not using the result, then why do you need the void keyword?\r\n\r\ni think we just need better messaging here as to what part of the code has no side-effects.",
+        "This is just an idiom used to make function an expression rather than a statement so that it can be invoked in the same expression, you are right in that the return value of the void expression is redundant and could be replaced without side effect.\r\n\r\nA definite bug here though is that code that is marked as having no side effects is removed at higher compression levels, and in this case removing the \"function () {}()\" is incorrect (unless the body of the function also has no side effects)",
+        "\"This is just an idiom used to make function an expression rather than a statement so that it can be invoked in the same expression,\"\r\n\r\nthis seems like an odd idiom to me.\r\n\r\n\"void\" seems like a confusing substitute for putting parentheses around the function.\r\n\r\n\"A definite bug here though is that code that is marked as having no side effects is removed at higher compression levels, and in this case removing the \"function () {}()\" is incorrect (unless the body of the function also has no side effects)\"\r\n\r\nagreed",
+        "This issue was closed by revision r1248.",
+        "Issue 515 has been merged into this issue."
+    ]
+}

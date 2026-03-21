@@ -1,0 +1,7 @@
+{
+    "bug_id": "Lang-33",
+    "issue_id": "LANG-587",
+    "title": "ClassUtils.toClass(Object[]) throws NPE on null array element",
+    "description": "<div class=\"user-content-block\">\n<p>see summary</p>\n</div>",
+    "comments": []
+}

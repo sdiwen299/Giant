@@ -1,0 +1,7 @@
+{
+    "bug_id": "Codec-18",
+    "issue_id": "CODEC-231",
+    "title": "StringUtils.equals(CharSequence cs1, CharSequence cs2) can fail with String Index OBE",
+    "description": "<div class=\"user-content-block\">\n<p>StringUtils.equals(CharSequence cs1, CharSequence cs2) fails with String Index OBE if the two sequences are different lengths.</p>\n</div>",
+    "comments": []
+}

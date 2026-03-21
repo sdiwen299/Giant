@@ -1,0 +1,11 @@
+{
+    "bug_id": "Closure-82",
+    "issue_id": 301,
+    "title": ".indexOf fails to produce missing property warning",
+    "description": null,
+    "comments": [
+        "The following code compiled with VERBOSE warnings or with the missingProperties check enabled fails to produce a warning or error:\r\n\r\nvar s = new String(&quot;hello&quot;);\r\nalert(s.toLowerCase.indexOf(&quot;l&quot;));\r\n\r\nHowever, other string functions do properly produce the warning:\r\n\r\nvar s = new String(&quot;hello&quot;);\r\nalert(s.toLowerCase.substr(0, 1));",
+        "i think what's happening is that Array.indexOf is a valid property, and \"s.toLowerCase = Array\" is a valid assignment, so it's assuming that \"s.toLowerCase.indexOf\" *could* (in theory) exist and still be type-safe.\r\n\r\nIt would be nice if we could catch this case though.",
+        "This issue was closed by revision r765."
+    ]
+}

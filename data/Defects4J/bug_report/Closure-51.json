@@ -1,0 +1,11 @@
+{
+    "bug_id": "Closure-51",
+    "issue_id": 582,
+    "title": "-0.0 becomes 0 even in whitespace mode",
+    "description": null,
+    "comments": [
+        "\r\nAffects dart: http://code.google.com/p/dart/issues/detail?id=146",
+        "This issue was closed by revision r1519.",
+        "This issue was closed by revision r1754."
+    ]
+}

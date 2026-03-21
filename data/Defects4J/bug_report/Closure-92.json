@@ -1,0 +1,12 @@
+{
+    "bug_id": "Closure-92",
+    "issue_id": 261,
+    "title": "bug with implicit namespaces across modules",
+    "description": null,
+    "comments": [
+        "If there are three modules, the latter two of which depend on the root module:\r\n\r\n// Module A\r\ngoog.provide('apps');\r\n\r\n// Module B\r\ngoog.provide('apps.foo.bar.B');\r\n\r\n// Module C\r\ngoog.provide('apps.foo.bar.C');\r\n\r\nand this is compiled in SIMPLE_OPTIMIZATIONS mode, the following code will be produced:\r\n\r\n// Module A\r\nvar apps={};apps.foo.bar={};apps.foo={};\r\n\r\n// Module B\r\napps.foo.bar.B={};\r\n\r\n// Module C\r\napps.foo.bar.C={};\r\n\r\nThis will result in a runtime error in Module A because apps.foo.bar is assigned before apps.foo.\r\n\r\nThe patch for the fix (with regression test) is available at:\r\nhttp://codereview.appspot.com/2416041\r\n\r\n",
+        "Upon further inspection, I do not believe that the patch I supplied is a complete fix. I need to come up with a slightly more complex test case to demonstrate the incompleteness.\r\n",
+        "Actually, upon further further inspection, the patch works for me EXCEPT if you have a goog.provide() for something that is a typedef that is not assigned to anything (and therefore, isn't really provided).\r\n\r\nIf I remove the goog.provide(), then I'm fine.",
+        "This issue was closed by revision r491."
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "bug_id": "Chart-16",
+    "issue_id": "834",
+    "title": "Bug propgated from v1.0.5 on to present",
+    "description": "<div class=\"markdown_content\"><p>The method getRowCount() in class org.jfree.data.category.DefaultIntervalCategoryDataset says that it \"Returns the number of series in the dataset (possibly zero).\" </p>\n<p>The implementation from v1.0.5 on no longer checks for a null condition (which would then return a zero) on the seriesKeys as it did in v1.0.4 and previous. This now throws a Null Pointer if seriesKeys never got initialized and the getRowCount() method is called.</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=1097680<br/>\nOriginator: YES</p>\n<p>The method getColumnCount() had the same type of issue: a null condition no longer gets checked for and now throws a Null Pointer if called.</p></div>",
+        "<div class=\"markdown_content\"><ul>\n<li><strong>assigned_to</strong>: nobody --&gt; mungady</li>\n<li><strong>status</strong>: open --&gt; closed-fixed</li>\n</ul></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Thanks for the report. I've committed a fix to Subversion for inclusion in the 1.0.10 release.</p>\n<p>Regards,</p>\n<p>Dave Gilbert<br/>\nJFreeChart Project Leader</p></div>"
+    ]
+}

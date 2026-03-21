@@ -1,0 +1,7 @@
+{
+    "bug_id": "Csv-11",
+    "issue_id": "CSV-122",
+    "title": "NullPointerException when empty header string and and null string of \"\"",
+    "description": "<div class=\"user-content-block\">\n<p>When setting the format to have a nullString of \"\" and having an empty header value, a nullPointerException is thrown.</p>\n</div>",
+    "comments": []
+}

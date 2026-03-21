@@ -1,0 +1,7 @@
+{
+    "bug_id": "Time-12",
+    "issue_id": "8",
+    "title": "Check Calendar.ERA in LocalDate.fromCalendarFields",
+    "description": "None",
+    "comments": []
+}

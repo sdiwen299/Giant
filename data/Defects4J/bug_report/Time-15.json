@@ -1,0 +1,11 @@
+{
+    "bug_id": "Time-15",
+    "issue_id": "147",
+    "title": "possibly a bug in org.joda.time.field.FieldUtils.safeMultipl",
+    "description": "<div class=\"markdown_content\"><p>It seems to me that as currently written in joda-time-2.1.jar<br/>\norg.joda.time.field.FieldUtils.safeMultiply(long val1, int scalar)<br/>\ndoesn't detect the overflow if the long val1 == Long.MIN_VALUE and the int scalar == -1.</p>\n<p>The attached file demonstrates what I think is the bug and suggests a patch.</p>\n<p>I looked at the Joda Time bugs list in SourceForge but couldn't see anything that looked relevant: my apologies if I've missed something, or if I'm making a mistake with this bug report.</p>\n<p>Colin Bartlett</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><p>demonstrates what I think may be a bug in org.joda.time.field.FieldUtils.safeMultiply(long, int)</p></div>",
+        "<div class=\"markdown_content\"><p>I've just noticed this in the release notes for 2.1 in<br/>\n<a href=\"http://joda-time.sourceforge.net/upgradeto210.html\">http://joda-time.sourceforge.net/upgradeto210.html</a><br/>\nrelease notes and advice for upgrading Joda-Time from version 2.0 to version 2.1.<br/>\n...<br/>\nBug fixes since 2.0</p>\n<hr/>\n<p>...<br/>\n- Fix multiplication of Long.MIN_VALUE by -1 in safeMultiply()<br/>\n...</p>\n<p>Looking at the source code in FieldUtils.java for 2.0 and 2.1 this seems to refer to fixing<br/>\nsafeMultiply(long val1, long val2)<br/>\nbut not<br/>\nsafeMultiply(long val1, int scalar)<br/>\n??</p></div>",
+        "<div class=\"markdown_content\"><p>Thanks, I've fixed the code in git</p></div>"
+    ]
+}

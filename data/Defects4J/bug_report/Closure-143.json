@@ -1,0 +1,13 @@
+{
+    "bug_id": "Closure-143",
+    "issue_id": 139,
+    "title": "@define does not support strings",
+    "description": null,
+    "comments": [
+        "$ java -jar compiler.jar --compilation_level ADVANCED_OPTIMIZATIONS --define='test.VERSION=1.0.0' --js_output_file \r\ntest-min.js --js test.js\r\njava.lang.RuntimeException: --define flag syntax invalid: test.VERSION=1.0.0\r\n\tat com.google.javascript.jscomp.AbstractCommandLineRunner.createDefineReplacements(Unknown Source)\r\n\tat com.google.javascript.jscomp.AbstractCommandLineRunner.initOptionsFromFlags(Unknown Source)\r\n\tat com.google.javascript.jscomp.CommandLineRunner.createOptions(Unknown Source)\r\n\tat com.google.javascript.jscomp.AbstractCommandLineRunner.doRun(Unknown Source)\r\n\tat com.google.javascript.jscomp.AbstractCommandLineRunner.run(Unknown Source)\r\n\tat com.google.javascript.jscomp.CommandLineRunner.main(Unknown Source)\r\n\r\ntest.js:\r\n/** @define {string} */\r\ntest.VERSION = &quot;&quot;;\r\n\r\n\r\nI have tried both of these:\r\n--define='test.VERSION=1.0.0'\r\n--define='test.VERSION=&quot;1.0.0&quot;'\r\n\r\nBoth generate the same error.",
+        "What OS and shell are you using? Can you escape your quotes? Something like this:\r\n\r\njava -jar compiler.jar --compilation_level ADVANCED_OPTIMIZATIONS\r\n--define=\\'test.VERSION=1.0.0\\' --js_output_file \r\n",
+        "These work:\r\n--define=test.VERSION=\\'1.0.0\\'\r\n--define=\"test.VERSION='1.0.0'\"\r\n\r\nI didn't expect it to require single-quotes instead of double-quotes around the \r\nstring. ;-)",
+        "This issue was closed by revision r173.",
+        "Thanks for the update to support both single and double quotes. ;-)"
+    ]
+}

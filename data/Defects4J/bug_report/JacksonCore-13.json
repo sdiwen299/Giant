@@ -1,0 +1,9 @@
+{
+    "bug_id": "JacksonCore-13",
+    "issue_id": "246",
+    "title": "Fix UTF8JsonGenerator to allow QUOTE_FIELD_NAMES to be toggled.",
+    "description": "<div class=\"comment-body markdown-body js-comment-body soft-wrap css-overflow-wrap-anywhere user-select-contain d-block\">\n<p class=\"color-fg-muted\">\n<em> No description provided. </em>\n</p>\n</div>",
+    "comments": [
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Thank you for contributing this! I ended up merging it in slightly modified form, partly since I wanted it backported in 2.7, and master is now for 2.8.0-SNAPSHOT, and partly to refactor to make char-backed output also use same mechanism. Fix will be included in 2.7.2 to be released soon.</p>\n</td>"
+    ]
+}

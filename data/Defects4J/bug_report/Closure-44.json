@@ -1,0 +1,11 @@
+{
+    "bug_id": "Closure-44",
+    "issue_id": 620,
+    "title": "alert(/ / / / /)",
+    "description": null,
+    "comments": [
+        "alert(/ / / / /);\r\noutput: alert(/ /// /);\r\nshould be: alert(/ // / /);",
+        "this will be a fun one to fix, i think. thanks!",
+        "fixed by r1678"
+    ]
+}

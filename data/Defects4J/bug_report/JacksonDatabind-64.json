@@ -1,0 +1,9 @@
+{
+    "bug_id": "JacksonDatabind-64",
+    "issue_id": "1417",
+    "title": "Further issues with@JsonIncludewithNON_DEFAULT",
+    "description": "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">(follow-up to <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-hovercard-type=\"issue\" data-hovercard-url=\"/FasterXML/jackson-databind/issues/1351/hovercard\" data-id=\"174067472\" data-permission-text=\"Title is private\" data-url=\"https://github.com/FasterXML/jackson-databind/issues/1351\" href=\"https://github.com/FasterXML/jackson-databind/issues/1351\">#1351</a>)</p>\n<p dir=\"auto\">Looks like there are still cases where class annotation like:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"@JsonInclude(JsonInclude.Include.NON_DEFAULT)\"><pre class=\"notranslate\"><code class=\"notranslate\">@JsonInclude(JsonInclude.Include.NON_DEFAULT)\n</code></pre></div>\n<p dir=\"auto\">does not work for default <code class=\"notranslate\">null</code> value suppression for <code class=\"notranslate\">String</code> type  (at least).</p>\n</td>",
+    "comments": [
+        "<td class=\"d-block\">\n<div class=\"flash flash-warn\" role=\"alert\">\n<p class=\"mb-1\">\n<svg aria-hidden=\"true\" class=\"octicon octicon-info\" data-view-component=\"true\" height=\"16\" version=\"1.1\" viewbox=\"0 0 16 16\" width=\"16\">\n<path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path>\n</svg>\n              The text was updated successfully, but these errors were encountered:\n            </p>\n<ol class=\"mb-0 pl-4 ml-4\">\n</ol>\n</div>\n</td>"
+    ]
+}

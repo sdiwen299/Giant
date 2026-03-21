@@ -1,0 +1,10 @@
+{
+    "bug_id": "Mockito-13",
+    "issue_id": "138",
+    "title": "fix proposal for #114",
+    "description": "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/bric3/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/bric3\">@bric3</a>, can you take a look at this one? If you don't have time I'll just merge it. All existing tests are passing.</p>\n<p dir=\"auto\">Thanks for the fix!!!</p>\n</td>",
+    "comments": [
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">sorry for the late feedback, it looks good!<br/>\nanyway you have merged it already in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/mockito/mockito/commit/5a03bf5d0c9aedac9cfbf074833167c1eca6439f/hovercard\" href=\"https://github.com/mockito/mockito/commit/5a03bf5d0c9aedac9cfbf074833167c1eca6439f\"><tt>5a03bf5</tt></a> ;)</p>\n</td>",
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Fixed in 1.10.18 in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/mockito/mockito/commit/5a03bf5d0c9aedac9cfbf074833167c1eca6439f/hovercard\" href=\"https://github.com/mockito/mockito/commit/5a03bf5d0c9aedac9cfbf074833167c1eca6439f\"><tt>5a03bf5</tt></a></p>\n</td>"
+    ]
+}

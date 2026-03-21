@@ -1,0 +1,14 @@
+{
+    "bug_id": "Closure-140",
+    "issue_id": 126,
+    "title": "Google Common Loader Extern",
+    "description": null,
+    "comments": [
+        "I needed this for one of my projects.\r\n\r\nChad Killingsworth",
+        "Robert, mind doing a code review?",
+        "Looks fine.  LGTM.",
+        "You are fine with it? We don't need to go through the normal review process?",
+        "This issue was closed by revision r149.",
+        "oops, sorry. something in the repository sync process got messed up."
+    ]
+}

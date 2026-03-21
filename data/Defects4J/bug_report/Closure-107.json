@@ -1,0 +1,16 @@
+{
+    "bug_id": "Closure-107",
+    "issue_id": 1135,
+    "title": "Variable names prefixed with MSG_ cause error with advanced optimizations",
+    "description": null,
+    "comments": [
+        "Variables named something with MSG_ seem to cause problems with the module system, even if no modules are used in the code.\r\n\r\n$ echo &quot;var MSG_foo='bar'&quot; | closure --compilation_level ADVANCED_OPTIMIZATIONS\r\nstdin:1: ERROR - message not initialized using goog.getMsg\r\nvar MSG_foo='bar'\r\n    ^\r\n\r\nIt works fine with msg_foo, MSG2_foo, etc.",
+        "It actually isn't modules related at all but has to do with goog.getMsg call replacements. The compiler is using the prefix 'MSG_' internally - which is conflicting with your variable names.\r\n\r\nIt seems to me like the compiler should use a prefix less likely to collide with user prefixes. Something like 'JSCompiler_MSG_'. However I'm unsure of the impact this would have on internal Google projects. But if this is the case, then the prefix should be moved to a coding convention at a minimum.",
+        "Ok. Prefixing internal names with __ would make sense since that's usually used to indicate an implementation/browser-level identifier. So perhaps __JSCompiler_MSG_*.",
+        "Chad has a misunderstanding. The way closure-compiler's translation system works is that it looks for all variables with the name MSG_ and tries to translate them. It is complaining here that the message is not formatted correctly for translation.\r\n\r\nThe real bug is that advanced optimizations turns on translation.",
+        "@Nick I suspected as much - but I still think that prefix should be set by the coding convention and not hard-coded into the pass.",
+        "fix posted here:\r\nhttps://codereview.appspot.com/30140045/",
+        "This issue was closed by revision 49e9565febba.",
+        "This issue was closed by revision 49e9565febba."
+    ]
+}

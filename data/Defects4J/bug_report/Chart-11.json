@@ -1,0 +1,12 @@
+{
+    "bug_id": "Chart-11",
+    "issue_id": "868",
+    "title": "JCommon 1.0.12 ShapeUtilities.equal(path1,path2)",
+    "description": "<div class=\"markdown_content\"><p>The comparison of two GeneralPath objects uses the same PathIterator for both objects. equal(GeneralPath path1, GeneralPath path2) will thus return true for any pair of non-null GeneralPath instances having the same windingRule.</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><ul>\n<li><strong>assigned_to</strong>: nobody --&gt; mungady</li>\n</ul></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Thanks for the report. I fixed the bug, which then (when rerunning the JUnit tests) uncovered a bug in the serialization for GeneralPath. I'll commit the fixes to CVS shortly.</p>\n<p>Regards,</p>\n<p>Dave Gilbert<br/>\nJFreeChart Project Leader</p></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Fixed in CVS for the upcoming 1.0.13 release.</p>\n<p>Regards,</p>\n<p>Dave Gilbert<br/>\nJFreeChart Project Leader</p></div>",
+        "<div class=\"markdown_content\"><ul>\n<li><strong>labels</strong>: --&gt; jcommon</li>\n<li><strong>status</strong>: open --&gt; closed-fixed</li>\n</ul></div>"
+    ]
+}

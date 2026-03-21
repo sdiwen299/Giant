@@ -1,0 +1,10 @@
+{
+    "bug_id": "Closure-170",
+    "issue_id": 965,
+    "title": "Overly aggressive comma removal",
+    "description": null,
+    "comments": [
+        "When I compile the following code using simple optimizations, \r\nfunction Test(n) {\r\n  var i = 0;\r\n  return typeof n !== &quot;undefined&quot; ? (i = n.length) : (n = &quot;foo&quot;), i\r\n}\r\nvar dummy = &quot;6chars&quot;;\r\nconsole &amp;&amp; console.log( Test(dummy) );\r\n\r\nI get this:\r\nfunction Test(a) {\r\n  return 0\r\n}\r\nvar dummy = &quot;6chars&quot;;\r\nconsole &amp;&amp; console.log(Test(dummy));\r\n\r\nWhich provides a different result than the original code.\r\n",
+        "This is fixed in revision https://code.google.com/p/closure-compiler/source/detail?r=49f54b28376a4ed5f72ec52d314020bd1f6cf3c6"
+    ]
+}

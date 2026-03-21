@@ -1,0 +1,13 @@
+{
+    "bug_id": "Closure-105",
+    "issue_id": 106,
+    "title": "Array Join Munged Incorrectly",
+    "description": null,
+    "comments": [
+        "$.fn.hasClass = function(selector) {\r\n\treturn ( this.length &gt; 0 ? \r\n\t\t\t\t!( ( ['', this[0].className, ''].join(' ') ).indexOf( ['', selector, \r\n''].join(' ') ) == -1 )\r\n\t\t\t\t: false );\r\n};\r\n\r\nmunges into\r\n\r\n$.fn.hasClass=function(a){return this.length&gt;0?\r\n(&quot;&quot;+this[0].className).indexOf(&quot;&quot;+a)!=-1:false};\r\n\r\nwhich is not identical. Looks like there might be an issue with join and ' '.",
+        "Comment deleted",
+        "A simpler example would be:\r\nvar a = ['', 'a', ''].join(' ');\r\n\r\nwhich evaluates to\r\n\" a \"\r\n\r\nBut the compiler converts the code to \r\nvar a=\"a \";",
+        "I fixed it last night. It'll be pushed out in the next release.",
+        "This issue was closed by revision r99."
+    ]
+}

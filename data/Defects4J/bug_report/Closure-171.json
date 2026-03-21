@@ -1,0 +1,15 @@
+{
+    "bug_id": "Closure-171",
+    "issue_id": 1023,
+    "title": "Assigning object literals to obj.prototype in a immediately executed function not recognized.",
+    "description": null,
+    "comments": [
+        "/** @constructor */\r\nfunction foo() {}\r\n(function() {\r\n  foo.prototype = {\r\n    alert: function() {\r\n      alert(&quot;hello world&quot;);\r\n    }\r\n  };\r\n})()\r\nwindow.console.log(foo.prototype.alert); //undefined property warning\r\n",
+        "This is a major issue for my jQuery build right now.",
+        "This is just a warning issue? Not an optimization issue?",
+        "Yep. I've got a fix for this. Oddly, this broke due to a hack we inserted a while back for type-casts, and we can remove it now that john fixed the type-cast stuff.",
+        "for code review here:\r\nhttp://codereview.appspot.com/10360045",
+        "Correct - But if I put out code that generates warnings, I get complaints :-)",
+        "This issue was closed by revision 6d38965a1e0a."
+    ]
+}

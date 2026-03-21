@@ -1,0 +1,12 @@
+{
+    "bug_id": "Chart-9",
+    "issue_id": "818",
+    "title": "Error on TimeSeries createCopy() method",
+    "description": "<div class=\"markdown_content\"><p>The test case at the end fails with :</p>\n<p>java.lang.IllegalArgumentException: Requires start &lt;= end.</p>\n<p>The problem is in that the int start and end indexes corresponding to given timePeriod are computed incorectly. Here I would expect an empty serie to be returned, not an exception. This is with jfreechart 1.0.7</p>\n<p>public class foo {<br/>\nstatic public void main(String args[]) {<br/>\nTimeSeries foo = new TimeSeries(\"foo\",Day.class);<br/>\nfoo.add(new Day(19,4,2005),1);<br/>\nfoo.add(new Day(25,5,2005),1);<br/>\nfoo.add(new Day(28,5,2005),1);<br/>\nfoo.add(new Day(30,5,2005),1);<br/>\nfoo.add(new Day(1,6,2005),1);<br/>\nfoo.add(new Day(3,6,2005),1);<br/>\nfoo.add(new Day(19,8,2005),1);<br/>\nfoo.add(new Day(31,1,2006),1);</p>\n<div class=\"codehilite\"><pre><span></span>    try \\{\n        TimeSeries bar = foo.createCopy\\(new Day\\(1,12,2005\\),new Day\\(18,1,2006\\)\\);\n    \\} catch \\(CloneNotSupportedException e\\) \\{\n\n        e.printStackTrace\\(\\);\n</pre></div>\n<p>}<br/>\n}</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Confirmed.</p></div>",
+        "<div class=\"markdown_content\"><ul>\n<li><strong>labels</strong>: --&gt; General</li>\n<li><strong>milestone</strong>: --&gt; 1.0.x</li>\n<li><strong>assigned_to</strong>: nobody --&gt; mungady</li>\n</ul></div>",
+        "<div class=\"markdown_content\"><ul>\n<li><strong>status</strong>: open --&gt; closed-fixed</li>\n</ul></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Thanks for the report. I committed a JUnit test and a bug fix for inclusion in the 1.0.10 release.</p>\n<p>Regards,</p>\n<p>Dave Gilbert<br/>\nJFreeChart Project Leader</p></div>"
+    ]
+}

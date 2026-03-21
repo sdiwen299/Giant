@@ -1,0 +1,18 @@
+{
+    "bug_id": "Closure-159",
+    "issue_id": 423,
+    "title": "Closure Compiler failed to translate all instances of a function name",
+    "description": null,
+    "comments": [
+        "<b>What steps will reproduce the problem?</b>\n1. Compile the attached jQuery Multicheck plugin using SIMPLE optimization.\r\n\r\n<b>What is the expected output? What do you see instead?</b>\nYou expect that the function preload_check_all() gets its name translated appropriately. In fact, the Closure Compiler breaks the code by changing the function declaration but NOT changing the call to the function on line 76.",
+        "thanks for reporting this. this is an interesting bug to me.",
+        "something's going wrong with the function inliner. it's trying to inline one of you functions, but botches the job. here's the simplest repro case i can come up with:\r\n\r\n(function($) {\r\n  $.fn.multicheck = function(options) {\r\n    initialize.call(this, options);\r\n  };\r\n\r\n  function initialize(options) {\r\n    options.checkboxes = $(this).siblings(':checkbox');\r\n    preload_check_all.call(this);\r\n  };\r\n\r\n  function preload_check_all() {\r\n    $(this).data('checkboxes');\r\n  };\r\n})(jQuery);",
+        "// 1st: Only occur in an inline function like this.\r\n// Try to remove (function(){ and })() and problem is \"solved\"\r\n(function(){\r\n\t// 2nd: Just for test, we need make this, instead,\r\n\t// the preload_check_all don't will be renamed even\r\n\tfunction problemOnRename() {\r\n\t\treturn alert(false);\r\n\t};\r\n\r\n\t// 3rd: We need it, because of 4th...\r\n\tfunction initialize() {\r\n\t\t// 5th: to bug works, we need use this in some part of code,\r\n\t\t// like arg of \"someMethod\".\r\n\t\t// Try to rename to problemOnRename and problem is \"solved\"\r\n\t\tsomeMethod(this);\r\n\t\t\r\n\t\t// 6th: on end, we need use \"this on this\" on .call.\r\n\t\t// Try to remove .call and problem is \"solved\"\r\n\t\tproblemOnRename.call(this);\r\n\t}\r\n       \r\n\t// 4th: only this exact method works, don't works:\r\n\t// initialize() or initialize.call()...\r\n\t// It say that problem is inline functions + this\r\n        // Try pass .call([this]) and problem is \"solved\"\r\n\tinitialize.call(this);\r\n})();\r\n\r\nThe problem seems \"live\" on step 4th.",
+        "@Nick: When I tried the original file at the command line, I got a runtime exception. Stack trace attached.",
+        "That runtime exception will occur after you compile the code because Closure Compiler translates the name of the function in the declaration but not the call to the function. Other than that, the code is fine for me in several browsers uncompiled. Are you saying the uncompiled version is giving you an error?",
+        "@chad:  this is the late var check doing its work.  The late var check is being skipped in some cases, Nick fixed that up this morning.",
+        "@Nick the function inliner needs to be careful to resolved conflicts between inline candidates (so it doesn't inline a large function into a small function and then inline something that was small but is now large into many places). It is likely that code that is flawed.  I'll take a look in a bit if you haven't already.",
+        "I have a fix under review for his.",
+        "This issue was closed by revision r1011."
+    ]
+}

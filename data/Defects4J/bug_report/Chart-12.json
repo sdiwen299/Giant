@@ -1,0 +1,11 @@
+{
+    "bug_id": "Chart-12",
+    "issue_id": "213",
+    "title": "Fix for MultiplePiePlot",
+    "description": "<div class=\"markdown_content\"><p>When dataset is passed into constructor for MultiplePiePlot, the dataset is not wired to a listener, as it would be if setDataset is called.</p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><p>Patch file</p></div>",
+        "<div class=\"markdown_content\"><p>Logged In: YES <br/>\nuser_id=112975<br/>\nOriginator: NO</p>\n<p>Hi Brian, </p>\n<p>Thanks for the patch. It's odd that this bug has survived for so long! I committed your change to Subversion for inclusion in the upcoming 1.0.10 release.</p>\n<p>Regards,</p>\n<p>Dave Gilbert<br/>\nJFreeChart Project Leader</p></div>",
+        "<div class=\"markdown_content\"><ul>\n<li><strong>assigned_to</strong>: nobody --&gt; mungady</li>\n<li><strong>status</strong>: open --&gt; closed-accepted</li>\n</ul></div>"
+    ]
+}

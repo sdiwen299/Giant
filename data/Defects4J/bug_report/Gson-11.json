@@ -1,0 +1,9 @@
+{
+    "bug_id": "Gson-11",
+    "issue_id": "964",
+    "title": "Allow deserialization of a Number represented as a String",
+    "description": "<div class=\"comment-body markdown-body js-comment-body soft-wrap css-overflow-wrap-anywhere user-select-contain d-block\">\n<p dir=\"auto\">This works:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content='gson.fromJson(\"\\\"15\\\"\", int.class)'><pre class=\"notranslate\"><code class=\"notranslate\">gson.fromJson(\"\\\"15\\\"\", int.class)\n</code></pre></div>\n<p dir=\"auto\">This doesn't:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content='gson.fromJson(\"\\\"15\\\"\", Number.class)'><pre class=\"notranslate\"><code class=\"notranslate\">gson.fromJson(\"\\\"15\\\"\", Number.class)\n</code></pre></div>\n<p dir=\"auto\">This PR makes it so the second case works too.</p>\n</div>",
+    "comments": [
+        "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">👍</p>\n</td>"
+    ]
+}

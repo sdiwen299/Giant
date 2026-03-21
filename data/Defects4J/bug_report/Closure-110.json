@@ -1,0 +1,14 @@
+{
+    "bug_id": "Closure-110",
+    "issue_id": 1111,
+    "title": "Allow @private top-level functions in goog.scope",
+    "description": null,
+    "comments": [
+        "<b>What steps will reproduce the problem?</b>\n\r\n<b>1.</b>\ngoog.scope(function() {\r\n    /* @private */\r\n    function test() {}\r\n});\r\n\r\n<b>2.</b>\nThe code above gives an error &quot;The local variable test is in a goog.scope and is not an alias.&quot;\r\n\r\nWhat is the expected output?\r\n\r\nThe code above should compile, and function test() be referenceable only from inside the file in question. If I replace &quot;function test&quot; with &quot;var test = function&quot;, the code compiles.",
+        "Nick, let me know me if you don't have time to look at this (no hurry).",
+        "I'll take care of it. It's just a little bit tricky because of function hoisting.",
+        "https://codereview.appspot.com/14583044",
+        "This issue was closed by revision 13fb7fcbcad8.",
+        "This issue was closed by revision 13fb7fcbcad8."
+    ]
+}

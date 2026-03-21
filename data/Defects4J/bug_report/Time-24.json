@@ -1,0 +1,11 @@
+{
+    "bug_id": "Time-24",
+    "issue_id": "107",
+    "title": "Incorrect date parsed when week and month used together",
+    "description": "<div class=\"markdown_content\"><p>I have following code snippet :</p>\n<div class=\"codehilite\"><pre><span></span>    DateTimeFormatter dtf = DateTimeFormat.forPattern(\"xxxxMM'w'ww\");\nDateTime dt = dtf.parseDateTime(\"201101w01\");       \nSystem.out.println(dt);\n</pre></div>\n<p>It should print 2011-01-03 but it is printing 2010-01-04. <br/>\nPlease let me know if I am doing something wrong here. </p></div>",
+    "comments": [
+        "<div class=\"markdown_content\"><p>Not sue what you think you are parsing/printing here. The parse is taking the year, month and week-of-weekyear (see ISO8601 week based dates). Since you haven't specified a day, I think Joda-Time will choose Monday.</p></div>",
+        "<div class=\"markdown_content\"><p>But it is giving year as 2010 instead of 2011. Is it correct?</p></div>",
+        "<div class=\"markdown_content\"><p>This certainly isn't ideal as the parsing isn't giving you very much that is sensible. However, I've had a look at the parsing and its nigh on impossible to change it to give the right answer. The problem is the mixture of weekyear based and month based, which the code simply can't handle without a significant rewrite. So, I've checked in an improvement that handles this case, but not every case. Better, but not fixed.</p></div>"
+    ]
+}

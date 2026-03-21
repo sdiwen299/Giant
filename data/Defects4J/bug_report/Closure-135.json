@@ -1,0 +1,13 @@
+{
+    "bug_id": "Closure-135",
+    "issue_id": 59,
+    "title": "Inheritance not detected when prototype directly assigned",
+    "description": null,
+    "comments": [
+        "Given the following input JS:\r\n//--------------------------\r\n/**\r\n* @constructor\r\n*/\r\nfunction SuperClass () {\r\n}\r\n\r\nSuperClass.prototype.CustomMethod = function() {\r\n}\r\n\r\n/**\r\n* @constructor\r\n* @extends {SuperClass}\r\n*/\r\nfunction SubClass () {\r\n}\r\nSubClass.prototype = new SuperClass();\r\n\r\n/**\r\n* @override\r\n*/\r\nSubClass.prototype.CustomMethod = function() {\r\n\tthis.myProperty = &quot;value&quot;;\r\n}\r\n\r\nwindow['SubClassInstance'] = new SubClass();\r\n//---------------------------------\r\n\r\nWhen compiled with ADVANCED_OPTIMIZATIONS produces the warning:\r\nJSC_UNKNOWN_OVERRIDE: property CustomMethod not defined on any superclass\r\nof SubClass\r\n\r\nThis error has been reproduced in both the downloaded compiler and the\r\nCompiler Service UI.\r\n\r\nWhen the prototype assignment is wrapped in a function, it is correctly\r\ndetected. See below:\r\n//---------------------------------\r\nfunction inherit(Child, Parent) {\r\n    Child.prototype = new Parent();\r\n} \r\ninherit(SubClass, SuperClass);\r\n//---------------------------------\r\n",
+        "This issue was closed by revision r93.",
+        "This issue is not fixed. The above code still generates the warning when the\r\nprototype assignment is not inside a function.",
+        "The test case in r93 disagrees. Can you give a repro case of the warning that you see?",
+        "Further testing shows the bug only comes into play in very specific circumstances. It\r\nrequires an extern file as well as aliasing the type with @typedef.\r\n\r\nAttached are the 2 files as simple as I can get them and still get the error.\r\n\r\nI should mention that the compiler I'm testing in was built about 2 hours ago against\r\nthe latest SVN source. I also enabled the ambiguateProperties and\r\ndisambiguateProperties passes."
+    ]
+}

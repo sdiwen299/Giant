@@ -1,0 +1,13 @@
+{
+    "bug_id": "Closure-78",
+    "issue_id": 381,
+    "title": "division by zero wrongly throws JSC_DIVIDE_BY_0_ERROR",
+    "description": null,
+    "comments": [
+        "<b>What steps will reproduce the problem?</b>\n\r\nunaliased division by zero `1/0`\r\n\r\n<b>What is the expected output? What do you see instead?</b>\n\r\nI expect minified code, but an error is thrown instead.\r\n\r\n<b>What version of the product are you using? On what operating system?</b>\n\r\nappspot\r\n\r\n<b>Please provide any additional information below.</b>\n\r\nDivision by zero is a perfectly sane operation in ECMAScript. See 11.5.2 [0] of the ECMAScript 5 specification. Aliased division by zero `(n=1)/0` is permitted.\r\n\r\n[0] http://es5.github.com/#x11.5.2",
+        "In what way does this cause a problem?  \r\n\r\nGenerally, devision by zero is indicative of a programming error.  We could make it suppressible however.",
+        "In ES3, `Infinity` is a writable variable, just like `undefined`. For these cases it's both safer and faster to generate the value rather than look for it in the scope chain. Because of this, `1/0`, `1/-0`, and `void 0` are common JS idioms.",
+        "i also think this is a dumb error and has never solved any real problem.",
+        "This issue was closed by revision r900."
+    ]
+}

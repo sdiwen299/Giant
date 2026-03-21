@@ -1,0 +1,21 @@
+{
+    "bug_id": "Closure-155",
+    "issue_id": 378,
+    "title": "Overzealous arguments optimisation",
+    "description": null,
+    "comments": [
+        "Consider the following JavaScript code:\r\n\r\nfunction d3_call(callback) {\r\n  var f = callback;\r\n  arguments[0] = this;\r\n  f.apply(this, arguments);\r\n  return this;\r\n}\r\n\r\nThis is optimised to:\r\n\r\nfunction d3_call(a){arguments[0]=this;a.apply(this,arguments);return this};\r\n\r\nHowever, the use of a temporary variable `f` is necessary to avoid `arguments[0] = this` from overwriting the first argument.\r\n\r\nIn the above optimised code, `arguments[0] = this` causes `this` to be assigned to `a`.\r\n\r\nVerified on latest SVN r878.\r\n\r\nSee also: https://github.com/mbostock/d3/issues/closed#issue/68",
+        "Good find!\r\n\r\nThe both variable inliner should not be inlining across an arguments access like this.",
+        "Forgot to mention, I will be looking at this in a bit. Thanks.",
+        "FYI: I put in a fix. Currently pending review.",
+        "r911 and r896",
+        "Doesn't appear to work; tested the latest release 20110322 on the code above and the same thing happens.",
+        "Reopen, still an issue.",
+        "This issue was closed by revision r942.",
+        "Still not working I'm afraid, the output as of r942 is:\r\n\r\nfunction d3_call(a){var b;arguments[0]=this;a.apply(this,arguments);return this};\r\n\r\nNotice how nothing is assigned to b and \"a.apply\" is used.",
+        "Reopen.",
+        "it would be nice if there were real integration tests for this issue, rather than just unit tests.",
+        "Should be fixed with r949. Care to verify.",
+        "Perfect, thanks!"
+    ]
+}

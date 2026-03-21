@@ -1,0 +1,7 @@
+{
+    "bug_id": "Mockito-29",
+    "issue_id": "229",
+    "title": "Fixes #228: fixed a verify() call example in @Captor javadoc",
+    "description": "<td class=\"d-block comment-body markdown-body js-comment-body\">\n<p dir=\"auto\">Thanks for the fix :)</p>\n</td>",
+    "comments": []
+}

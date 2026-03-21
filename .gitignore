@@ -8,7 +8,8 @@ results/
 
 __pycache__/
 
-*.json
-
 *.log
+
+scripts/*.json
+scripts/**/*.json
 

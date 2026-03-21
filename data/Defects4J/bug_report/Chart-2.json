@@ -1,0 +1,7 @@
+{
+    "bug_id": "Chart-2",
+    "issue_id": "959",
+    "title": "Bugs in DatasetUtilities.iterateRangeBounds() methods",
+    "description": "<div class=\"markdown_content\"><p>All explained in this forum post:</p>\n<p><a href=\"http://www.jfree.org/phpBB2/viewtopic.php?f=3&amp;t=29171\" rel=\"nofollow\">http://www.jfree.org/phpBB2/viewtopic.php?f=3&amp;t=29171</a></p></div>",
+    "comments": []
+}

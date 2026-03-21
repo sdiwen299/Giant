@@ -1,0 +1,11 @@
+{
+    "bug_id": "Closure-104",
+    "issue_id": 114,
+    "title": "Typos in externs/html5.js",
+    "description": null,
+    "comments": [
+        "Line 354:\r\nCanvasRenderingContext2D.prototype.globalCompositingOperation;\r\n\r\nLine 366:\r\nCanvasRenderingContext2D.prototype.mitreLimit;\r\n\r\nThey should be globalCompositeOperation and miterLimit, respectively.\r\n",
+        "thanks for catching that. i'll fix it on monday when i'm near a machine that i can edit \r\ncode from.",
+        "This issue was closed by revision r113."
+    ]
+}
